@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DescribeAI — Write Less. Sell More.</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#05050e;--s1:#0c0c1d;--s2:#12122a;
+  --border:rgba(255,255,255,.07);
+  --accent:#7c5cfc;--accent2:#fc5c7d;--accent3:#5ce8fc;
+  --glow:rgba(124,92,252,.3);--text:#ffffff;--muted:rgba(255,255,255,.5);
+  --success:#4ecca3;
+}
+html{scroll-behavior:smooth}
+body{font-family:"Inter",sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+
+/* ANIMATED BG */
+.bg-mesh{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);animation:float 8s ease-in-out infinite}
+.orb1{width:500px;height:500px;background:rgba(124,92,252,.18);top:-100px;left:-100px;animation-delay:0s}
+.orb2{width:400px;height:400px;background:rgba(252,92,125,.12);bottom:-100px;right:-100px;animation-delay:3s}
+.orb3{width:300px;height:300px;background:rgba(92,232,252,.08);top:40%;left:60%;animation-delay:5s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,20px) scale(1.05)}}
+
+/* GRID LINES */
+.grid-lines{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+  background-size:60px 60px}
+
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--border);backdrop-filter:blur(20px);position:sticky;top:0;z-index:100;background:rgba(5,5,14,.8)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 0 20px var(--glow)}
+.logo-txt{font-family:"Syne",sans-serif;font-size:18px;font-weight:800;background:linear-gradient(90deg,#fff,rgba(255,255,255,.7));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo-txt b{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a{font-size:14px;color:var(--muted);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:#fff}
+.btn-try{padding:10px 22px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:10px;color:#fff;font-family:"Inter",sans-serif;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;box-shadow:0 0 20px var(--glow);transition:all .2s}
+.btn-try:hover{transform:translateY(-1px);box-shadow:0 0 30px var(--glow)}
+
+/* HERO */
+.hero{min-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 0 60px;position:relative}
+.hero::after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:1px;height:60px;background:linear-gradient(to bottom,var(--accent),transparent)}
+
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 18px;border:1px solid rgba(124,92,252,.4);border-radius:100px;font-size:12px;font-weight:600;color:var(--accent);background:rgba(124,92,252,.08);letter-spacing:.5px;text-transform:uppercase;margin-bottom:32px}
+.eyebrow-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 6px var(--accent)}50%{opacity:.3;box-shadow:none}}
+
+h1{font-family:"Syne",sans-serif;font-size:clamp(38px,7.5vw,82px);font-weight:800;line-height:1.05;letter-spacing:-2.5px;margin-bottom:22px}
+.grad1{background:linear-gradient(135deg,#fff 0%,rgba(255,255,255,.8) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.grad2{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+.hero-sub{font-size:18px;color:var(--muted);max-width:480px;line-height:1.7;margin-bottom:40px;font-weight:300}
+
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:56px}
+.btn-main{display:inline-flex;align-items:center;gap:8px;padding:16px 36px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:14px;color:#fff;font-family:"Inter",sans-serif;font-size:16px;font-weight:600;cursor:pointer;text-decoration:none;transition:all .25s;box-shadow:0 8px 32px rgba(124,92,252,.45),inset 0 1px 0 rgba(255,255,255,.15)}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(124,92,252,.6),inset 0 1px 0 rgba(255,255,255,.15)}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;padding:16px 32px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:14px;color:#fff;font-family:"Inter",sans-serif;font-size:16px;font-weight:500;cursor:pointer;text-decoration:none;transition:all .2s;backdrop-filter:blur(10px)}
+.btn-ghost:hover{background:rgba(255,255,255,.08);border-color:rgba(124,92,252,.4)}
+
+/* HERO CARD */
+.hero-card{width:100%;max-width:640px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:20px;overflow:hidden;backdrop-filter:blur(20px);box-shadow:0 24px 80px rgba(0,0,0,.5),0 0 0 1px rgba(124,92,252,.1)}
+.hc-top{background:rgba(255,255,255,.04);border-bottom:1px solid var(--border);padding:14px 18px;display:flex;align-items:center;gap:6px}
+.hc-dot{width:9px;height:9px;border-radius:50%}
+.hc-title{font-size:12px;color:var(--muted);margin-left:6px;letter-spacing:.3px}
+.hc-body{padding:20px 18px}
+.hc-label{font-size:11px;color:var(--accent);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.hc-input{background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:13px;color:#fff;font-family:"Inter",sans-serif;width:100%;margin-bottom:14px}
+.hc-output{background:linear-gradient(135deg,rgba(124,92,252,.08),rgba(252,92,125,.05));border:1px solid rgba(124,92,252,.2);border-radius:10px;padding:16px;font-size:13px;line-height:1.75;color:rgba(255,255,255,.85);font-weight:300}
+.hc-output b{color:var(--accent);font-weight:600}
+.hc-footer{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-top:1px solid var(--border)}
+.hc-stats{display:flex;gap:16px}
+.hc-stat{font-size:11px;color:var(--muted)}
+.hc-stat b{color:var(--success)}
+.copy-btn{font-size:12px;color:var(--accent);cursor:pointer;display:flex;align-items:center;gap:4px;font-weight:600}
+
+/* LOGOS */
+.logos-sec{padding:40px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);text-align:center}
+.logos-label{font-size:12px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:20px}
+.logos-row{display:flex;justify-content:center;align-items:center;gap:36px;flex-wrap:wrap}
+.logo-item{font-size:14px;font-weight:600;color:rgba(255,255,255,.25);letter-spacing:.5px}
+
+/* SECTION */
+.sec-tag{font-size:11px;font-weight:600;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+h2{font-family:"Syne",sans-serif;font-size:clamp(24px,4vw,42px);font-weight:800;letter-spacing:-1.5px;margin-bottom:12px;line-height:1.15}
+.sec-sub{font-size:16px;color:var(--muted);max-width:400px;margin:0 auto 52px;line-height:1.65;font-weight:300}
+
+/* FEATURES */
+.feat-sec{padding:100px 0;text-align:center}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;border:1px solid var(--border);border-radius:20px;overflow:hidden}
+.feat{padding:32px 28px;background:var(--s1);border:none;transition:all .3s;position:relative;overflow:hidden}
+.feat::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(124,92,252,.05),transparent);opacity:0;transition:opacity .3s}
+.feat:hover{background:var(--s2)}
+.feat:hover::before{opacity:1}
+.feat:hover .fi2{box-shadow:0 0 24px var(--glow)}
+.fi2{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:18px;transition:box-shadow .3s}
+.fi2.purple{background:rgba(124,92,252,.15);border:1px solid rgba(124,92,252,.2)}
+.fi2.pink{background:rgba(252,92,125,.15);border:1px solid rgba(252,92,125,.2)}
+.fi2.blue{background:rgba(92,232,252,.15);border:1px solid rgba(92,232,252,.2)}
+.ft2{font-family:"Syne",sans-serif;font-size:15px;font-weight:700;margin-bottom:8px}
+.fd2{font-size:13px;color:var(--muted);line-height:1.7;font-weight:300}
+
+/* STEPS */
+.steps-sec{padding:100px 0;text-align:center}
+.steps-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:52px;position:relative}
+.step-line{position:absolute;top:28px;left:22%;right:22%;height:1px;background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent);opacity:.4}
+.step{background:var(--s1);border:1px solid var(--border);border-radius:18px;padding:28px 24px;text-align:left;transition:all .3s}
+.step:hover{border-color:rgba(124,92,252,.4);transform:translateY(-4px)}
+.step-n{width:44px;height:44px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:"Syne",sans-serif;font-size:18px;font-weight:800;margin-bottom:16px;box-shadow:0 4px 16px var(--glow)}
+.step-t{font-family:"Syne",sans-serif;font-size:15px;font-weight:700;margin-bottom:8px}
+.step-d{font-size:13px;color:var(--muted);line-height:1.65;font-weight:300}
+
+/* PRICING */
+.pricing-sec{padding:100px 0;text-align:center}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:680px;margin:52px auto 0}
+.plan{background:var(--s1);border:1px solid var(--border);border-radius:20px;padding:32px;text-align:left;position:relative;transition:all .3s}
+.plan:hover{transform:translateY(-4px)}
+.plan.hot{border-color:rgba(124,92,252,.5);box-shadow:0 0 0 1px rgba(124,92,252,.2),0 20px 60px rgba(124,92,252,.15)}
+.hot-tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:11px;font-weight:700;padding:4px 18px;border-radius:100px;letter-spacing:.5px;white-space:nowrap}
+.plan-n{font-family:"Syne",sans-serif;font-size:17px;font-weight:800;margin-bottom:4px}
+.price{font-family:"Syne",sans-serif;font-size:44px;font-weight:800;line-height:1;margin:16px 0 6px}
+.price sub{font-size:16px;font-weight:400;color:var(--muted)}
+.plan-d{font-size:13px;color:var(--muted);margin-bottom:24px;font-weight:300;line-height:1.5}
+.pf{list-style:none;margin-bottom:28px;display:flex;flex-direction:column;gap:10px}
+.pf li{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px;font-weight:300}
+.pf li .ck{color:var(--success);font-size:14px}
+.pf li.off{opacity:.4}
+.pf li.off .ck{color:var(--muted)}
+.pbtn{display:block;width:100%;padding:13px;border-radius:12px;font-family:"Inter",sans-serif;font-size:14px;font-weight:600;cursor:pointer;text-align:center;text-decoration:none;transition:all .2s}
+.pbtn.outline{background:rgba(255,255,255,.05);border:1px solid var(--border);color:#fff}
+.pbtn.outline:hover{border-color:var(--accent);background:rgba(124,92,252,.08)}
+.pbtn.solid{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#fff;box-shadow:0 6px 24px var(--glow)}
+.pbtn.solid:hover{transform:translateY(-1px);box-shadow:0 10px 32px var(--glow)}
+
+/* CTA */
+.cta-sec{padding:100px 0 120px}
+.cta-inner{border:1px solid var(--border);border-radius:28px;padding:80px 40px;text-align:center;position:relative;overflow:hidden;background:var(--s1)}
+.cta-inner::before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(124,92,252,.12) 0%,transparent 70%);pointer-events:none}
+.cta-inner::after{content:"";position:absolute;inset:-1px;border-radius:28px;background:linear-gradient(135deg,rgba(124,92,252,.2),transparent 50%,rgba(252,92,125,.1));pointer-events:none}
+.cta-inner h2{position:relative;z-index:1;font-size:clamp(26px,5vw,50px);margin-bottom:14px}
+.cta-inner p{position:relative;z-index:1;font-size:16px;color:var(--muted);margin-bottom:36px;font-weight:300}
+.cta-inner .btn-main{position:relative;z-index:1}
+.cta-note{font-size:13px;color:var(--muted);margin-top:14px;position:relative;z-index:1}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:30px 0}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-logo{font-family:"Syne",sans-serif;font-size:16px;font-weight:800}
+.footer-logo b{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+footer p{font-size:13px;color:var(--muted)}
+
+@media(max-width:680px){
+  .feat-grid{grid-template-columns:1fr}
+  .steps-wrap{grid-template-columns:1fr}
+  .step-line{display:none}
+  .plans{grid-template-columns:1fr}
+  .nav-links a{display:none}
+  h1{letter-spacing:-1.5px}
+}
+</style>
+</head>
+<body>
+<div class="bg-mesh">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+<div class="grid-lines"></div>
+
+<div class="wrap">
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">
+    <div class="logo-icon">✦</div>
+    <div class="logo-txt">Describe<b>AI</b></div>
+  </a>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+    <a href="#pricing">Pricing</a>
+  </div>
+  <a href="#" class="btn-try">Start Free →</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="eyebrow"><div class="eyebrow-dot"></div>AI-Powered Ecommerce Copy</div>
+  <h1>
+    <span class="grad1">Product Descriptions</span><br>
+    <span class="grad2">That Actually Sell</span>
+  </h1>
+  <p class="hero-sub">Stop wasting hours writing copy. DescribeAI generates compelling, conversion-focused descriptions in seconds — so you can focus on growing your store.</p>
+  <div class="hero-cta">
+    <a href="#" class="btn-main">✦ Start Free — No Card Needed</a>
+    <a href="#how" class="btn-ghost">See How It Works →</a>
+  </div>
+
+  <!-- LIVE PREVIEW CARD -->
+  <div class="hero-card">
+    <div class="hc-top">
+      <div class="hc-dot" style="background:#fc5c7d"></div>
+      <div class="hc-dot" style="background:#ffc107"></div>
+      <div class="hc-dot" style="background:#4ecca3"></div>
+      <div class="hc-title">DescribeAI — Live Preview</div>
+    </div>
+    <div class="hc-body">
+      <div class="hc-label">Generated Description</div>
+      <div class="hc-output">
+        Experience music like never before. Our <b>Wireless Noise-Cancelling Headphones</b> deliver studio-quality sound with an incredible 40-hour battery life — so your soundtrack never stops. Advanced noise cancellation blocks out distractions, letting you stay focused and in the zone. Lightweight, foldable, and built for life on the move. <b>Upgrade your listening experience today.</b>
+      </div>
+    </div>
+    <div class="hc-footer">
+      <div class="hc-stats">
+        <div class="hc-stat">Words: <b>72</b></div>
+        <div class="hc-stat">Tone: <b>Professional</b></div>
+        <div class="hc-stat">Generated in <b>2.3s</b></div>
+      </div>
+      <div class="copy-btn">📋 Copy</div>
+    </div>
+  </div>
+</div>
+
+<!-- TRUSTED BY -->
+<div class="logos-sec">
+  <div class="logos-label">Trusted by sellers on</div>
+  <div class="logos-row">
+    <div class="logo-item">SHOPIFY</div>
+    <div class="logo-item">AMAZON</div>
+    <div class="logo-item">WOOCOMMERCE</div>
+    <div class="logo-item">ETSY</div>
+    <div class="logo-item">DARAZ</div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div class="feat-sec" id="features">
+  <div class="sec-tag">Features</div>
+  <h2>Built to Convert,<br>Not Just Describe</h2>
+  <p class="sec-sub">Every feature is designed to help you sell more with less effort.</p>
+  <div class="feat-grid">
+    <div class="feat"><div class="fi2 purple">⚡</div><div class="ft2">Instant Generation</div><div class="fd2">Two unique description variants ready in under 5 seconds. No waiting, no writer's block.</div></div>
+    <div class="feat"><div class="fi2 pink">🎯</div><div class="ft2">Conversion Focused</div><div class="fd2">AI trained to highlight benefits, trigger desire, and push customers to buy.</div></div>
+    <div class="feat"><div class="fi2 blue">🌐</div><div class="ft2">SEO Optimized</div><div class="fd2">Keywords woven naturally into every description to help your products rank higher.</div></div>
+    <div class="feat"><div class="fi2 purple">🎨</div><div class="ft2">6 Writing Tones</div><div class="fd2">Professional, Luxury, Friendly, Exciting, Minimalist, or Witty — match your brand voice.</div></div>
+    <div class="feat"><div class="fi2 pink">📏</div><div class="ft2">Custom Length</div><div class="fd2">Short, medium, or long — perfect for any marketplace or platform format.</div></div>
+    <div class="feat"><div class="fi2 blue">📋</div><div class="ft2">One-Click Copy</div><div class="fd2">Copy your description instantly. Paste directly into Shopify, Amazon, or WooCommerce.</div></div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="steps-sec" id="how">
+  <div class="sec-tag">How It Works</div>
+  <h2>3 Steps to<br>Better Copy</h2>
+  <p class="sec-sub">No learning curve. Works on your first try.</p>
+  <div class="steps-wrap">
+    <div class="step-line"></div>
+    <div class="step"><div class="step-n">1</div><div class="step-t">Enter Product Details</div><div class="step-d">Add your product name, features, target audience, and choose your preferred writing tone.</div></div>
+    <div class="step"><div class="step-n">2</div><div class="step-t">AI Writes Your Copy</div><div class="step-d">Our AI instantly generates 2 unique, conversion-focused descriptions tailored to your product.</div></div>
+    <div class="step"><div class="step-n">3</div><div class="step-t">Copy & Publish</div><div class="step-d">Pick your favorite, copy with one click, and paste it into your store. Done in seconds.</div></div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<div class="pricing-sec" id="pricing">
+  <div class="sec-tag">Pricing</div>
+  <h2>Simple,<br>Honest Pricing</h2>
+  <p class="sec-sub">Start free. No credit card. Upgrade when ready.</p>
+  <div class="plans">
+    <div class="plan">
+      <div class="plan-n">Free</div>
+      <div class="price">$0<sub>/mo</sub></div>
+      <div class="plan-d">Perfect to get started and explore the tool.</div>
+      <ul class="pf">
+        <li><span class="ck">✓</span>5 generations per day</li>
+        <li><span class="ck">✓</span>2 variants per product</li>
+        <li><span class="ck">✓</span>3 writing tones</li>
+        <li><span class="ck">✓</span>One-click copy</li>
+        <li class="off"><span class="ck">✕</span>Unlimited generations</li>
+        <li class="off"><span class="ck">✕</span>All 6 tones</li>
+      </ul>
+      <a href="#" class="pbtn outline">Get Started Free →</a>
+    </div>
+    <div class="plan hot">
+      <div class="hot-tag">✦ Most Popular</div>
+      <div class="plan-n">Pro</div>
+      <div class="price">$19<sub>/mo</sub></div>
+      <div class="plan-d">For serious sellers who want unlimited power.</div>
+      <ul class="pf">
+        <li><span class="ck">✓</span>Unlimited generations</li>
+        <li><span class="ck">✓</span>2 variants per product</li>
+        <li><span class="ck">✓</span>All 6 writing tones</li>
+        <li><span class="ck">✓</span>One-click copy</li>
+        <li><span class="ck">✓</span>Priority generation speed</li>
+        <li><span class="ck">✓</span>Email support</li>
+      </ul>
+      <a href="#" class="pbtn solid">Get Pro Now →</a>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-sec">
+  <div class="cta-inner">
+    <h2><span class="grad2">Ready to Sell More?</span></h2>
+    <p>Join thousands of ecommerce sellers writing better descriptions with AI.</p>
+    <a href="#" class="btn-main">✦ Start Free Today</a>
+    <div class="cta-note">No credit card required · Cancel anytime</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Describe<b>AI</b></div>
+    <p>© 2026 DescribeAI. All rights reserved.</p>
+    <p>Made with ✦ for ecommerce sellers</p>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
